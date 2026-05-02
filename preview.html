@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Flashcards Phrasal Verbs</title>
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+.card {
+    width: 350px;
+    height: 200px;
+    margin: 40px auto;
+    perspective: 1000px;
+}
+.inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+.card.flip .inner {
+    transform: rotateY(180deg);
+}
+.front, .back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: white;
+    color: black;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+    backface-visibility: hidden;
+    padding: 10px;
+}
+.back {
+    transform: rotateY(180deg);
+}
+button {
+    margin: 10px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📚 Flashcards Phrasal Verbs</h1>
+
+<div class="card" onclick="flipCard()">
+    <div class="inner" id="card">
+        <div class="front" id="front"></div>
+        <div class="back" id="back"></div>
+    </div>
+</div>
+
+<button onclick="prevCard()">⬅️ Prev</button>
+<button onclick="nextCard()">Next ➡️</button>
+
+<script>
+const cards = [
+["Make up for","bù đắp, đền bù"],
+["Make up with","giảng hòa"],
+["Come up with","nảy ra, nghĩ ra"],
+["Come across","tình cờ gặp"],
+["Say against","chống đối"],
+["Fall back on","dựa vào"],
+["Carry out","thực hiện"],
+["Carry on","tiếp tục"],
+["Bring about","đem lại"],
+["Put up with","chịu đựng"],
+["Stand in for","thay thế"],
+["Keep in touch with","giữ liên lạc"],
+["Set up","thành lập"],
+["Put up","dựng lên"],
+["Make up","trang điểm / làm hòa"],
+["Catch up with","bắt kịp"],
+["Get on well with","quan hệ tốt"],
+["Be on duty","đang làm nhiệm vụ"],
+["Call on","ghé thăm"],
+["Look after","chăm sóc"],
+["Turn up","xuất hiện"],
+["Turn into","hóa thành"],
+["Turn out","hóa ra"],
+["Go along with","đồng ý"],
+["Get by","xoay xở"],
+["Get over","vượt qua"],
+["Make out","hiểu"],
+["Pick up","nhặt / hiểu"],
+["Look down on","coi thường"],
+["Get across","làm ai hiểu"],
+["Try out","thử"],
+["Turn back","trả lại"],
+["Put on","mặc vào"],
+["Put off","hoãn"],
+["Take off","cởi ra / cất cánh"],
+["Go off","nổ / hư"],
+["Catch sight of","bắt gặp"],
+["Make allowance for","chiếu cố"],
+["Put out","dập tắt"],
+["Put aside","tiết kiệm"],
+["See off","tiễn"],
+["Stand up for","bảo vệ"],
+["Cut down on","cắt giảm"],
+["Catch up on","làm bù"],
+["Pull through","hồi phục"],
+["Come round","tỉnh lại"],
+["Get away from","tránh xa"],
+["Go down with","mắc bệnh"],
+["Go back on","nuốt lời"],
+["Fall out","cãi nhau"],
+["Bring up","nuôi dạy"],
+["Tell apart","phân biệt"],
+["Catch on","phổ biến"],
+["Give up","từ bỏ"],
+["Give off","tỏa mùi"],
+["Take in","lừa"],
+["Go over","kiểm tra"],
+["Take up","bắt đầu"],
+["Result in","gây ra"],
+["Result from","do từ"],
+["Make room for","dọn chỗ"],
+["Make up one's mind","quyết định"],
+["Call off","hủy"],
+["Go by","trôi qua"],
+["Go up","tăng"],
+["Break down","hỏng"],
+["Break into","đột nhập"],
+["Take after","giống"],
+["Let down","làm thất vọng"],
+["Count on","tin tưởng"],
+["Be fed up with","chán"],
+["Be fond of","thích"],
+["Break up","tan vỡ"],
+["Take over","nắm quyền"],
+["Take on","tuyển"],
+["Go through","hoàn thành"],
+["Get on","lên xe"],
+["Get off","xuống xe"],
+["Look into","điều tra"],
+["Run out of","hết"],
+["Get rid of","loại bỏ"],
+["Make use of","tận dụng"],
+["Out of the question","không thể"],
+["Out of order","hỏng"],
+["Out of date","lỗi thời"],
+["Out of work","thất nghiệp"],
+["Out of the blue","bất ngờ"],
+["Out of control","mất kiểm soát"]
+];
+
+let index = 0;
+
+function showCard() {
+    document.getElementById("front").innerText = cards[index][0];
+    document.getElementById("back").innerText = cards[index][1];
+    document.querySelector(".card").classList.remove("flip");
+}
+
+function flipCard() {
+    document.querySelector(".card").classList.toggle("flip");
+}
+
+function nextCard() {
+    index = (index + 1) % cards.length;
+    showCard();
+}
+
+function prevCard() {
+    index = (index - 1 + cards.length) % cards.length;
+    showCard();
+}
+
+showCard();
+</script>
+
+</body>
+</html>
